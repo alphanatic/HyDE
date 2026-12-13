@@ -51,7 +51,7 @@ _F = {description = "[Launcher|Apps] terminal emulator"}
 -- time: key_binds.lua loads before dynamic.lua merges the user's
 -- config.toml, so capturing hyde.config.app.terminal here would freeze it
 -- at its variables.lua default and silently ignore the user's override (#2087).
-hl.bind(MOD .. " + T", hyde.config.exec("app.terminal"), _F)
+hl.bind(MOD .. " + RETURN", hyde.config.exec("app.terminal"), _F)
 _F = {description = "[Launcher|Apps] dropdown terminal"}
 hl.bind(MOD .. " + ALT + T", hl.dsp.exec_cmd("hyde-shell pypr toggle console"), _F)
 _F = {description = "[Launcher|Apps] file explorer"}
@@ -65,7 +65,7 @@ hl.bind("CTRL + SHIFT + ESCAPE", hl.dsp.exec_cmd("hyde-shell system.monitor.sh")
 
 local _wm = "Window Management"
 _F = {description = "[Window Management] close focused window"}
-hl.bind(MOD .. " + Q", hl.dsp.window.close(), _F)
+hl.bind(MOD .. " + ESCAPE", hl.dsp.window.close(), _F)
 _F = {description = "[Window Management] close focused window"}
 hl.bind("ALT + F4", hl.dsp.window.close(), _F)
 _F = {description = "[Window Management] kill focused window"}
@@ -97,6 +97,7 @@ _F = {description = "[Window Management|Group Navigation] change active group ba
 hl.bind(MOD .. " + CTRL + H", hl.dsp.group.prev(), _F)
 _F = {description = "[Window Management|Group Navigation] change active group forwards"}
 hl.bind(MOD .. " + CTRL + L", hl.dsp.group.next(), _F)
+hl.bind(MOD .. " + SHIFT + C", hl.dsp.exec_cmd("hyprshot -m window -m active --clipboard-only"), _F)  -- SUPER+SHIFT+C: screenshot active window to clipboard
 
 -- $d=[$wm|Change focus]
 
